@@ -1,0 +1,77 @@
+<div class="profile-container">
+  <header class="profile-header">
+    <button class="btn-back" (click)="volverAlFeed()">← Volver al Feed</button>
+    <h2>Mi Perfil Fitness</h2>
+  </header>
+
+  @if (isLoading) {
+    <p style="text-align: center; margin-top: 50px;">Cargando tus datos...</p>
+  } @else {
+    <div class="profile-content">
+      <section class="stats-card">
+        <div class="avatar-section">
+          <img [src]="imagePreview || (user.profilePictureUrl ? (user.profilePictureUrl.startsWith('http') ? user.profilePictureUrl : 'https://localhost:56457' + user.profilePictureUrl) : 'https://cdn-icons-png.flaticon.com/512/149/149071.png')" 
+               alt="Avatar del usuario" 
+               class="avatar-img"
+               style="object-fit: cover; width: 120px; height: 120px; border-radius: 50%; border: 4px solid #28a745;">
+        </div>
+        
+        <div class="info-section">
+          <h3 class="username">@{{ user.userName }}</h3>
+          <p class="bio-text"><i>"{{ user.bio || 'Sin biografía todavía. ¡Anímate a escribir una!' }}"</i></p>
+          
+          <div class="badges">
+            <div class="badge">🛡️ Rango: <strong>{{ user.rank }}</strong></div>
+            <div class="badge">⭐ Exp: <strong>{{ user.totalExperience }}</strong></div>
+            <div class="badge">🏋️ Retos: <strong>{{ user.postCount }}</strong></div>
+          </div>
+          
+          <p class="member-since" style="color: #666; font-size: 0.8em; margin-top: 10px;">
+            Miembro desde: {{ user.createdAt | date:'longDate' }}
+          </p>
+        </div>
+      </section>
+
+      <section class="edit-section">
+        <h3>Editar Información</h3>
+        
+        <div class="form-group">
+          <label style="font-weight: bold;">Nombre de Usuario:</label>
+          <input type="text" [(ngModel)]="user.userName" placeholder="Tu nombre de usuario..." 
+                 style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px;">
+          <small style="color: #666;">Este es tu nombre público en el feed.</small>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+          <label style="font-weight: bold;">Tu Biografía:</label>
+          <textarea [(ngModel)]="user.bio" rows="3" placeholder="¿Cuál es tu próximo objetivo?"
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px;"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+          <label style="font-weight: bold; display: block; margin-bottom: 10px;">Foto de Perfil (Avatar):</label>
+          
+          <label style="font-size: 14px; margin-top: 5px; display: block; color: #555;">Opción A: Pegar enlace de internet</label>
+          <input type="text" [(ngModel)]="user.profilePictureUrl" (input)="quitarArchivo()" 
+                 placeholder="https://ejemplo.com/mifoto.jpg" 
+                 style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 15px;">
+
+          <label style="font-size: 14px; display: block; color: #555;">Opción B: Subir desde tu equipo</label>
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" 
+                 style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <button class="btn-save" (click)="guardarCambios()" 
+                style="margin-top: 20px; width: 100%; background-color: #28a745; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+          Guardar Cambios
+        </button>
+
+        @if (mensajeExito) {
+          <div class="alert-success" style="margin-top: 15px; padding: 10px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 4px; text-align: center;">
+            {{ mensajeExito }}
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

@@ -1,0 +1,39 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <button routerLink="/feed" class="btn-back">
+      ⬅️ Volver
+    </button>
+    <h2>Fit AI Coach</h2>
+  </div>
+
+  <div class="chat-messages" #scrollMe style="overflow-y: auto; display: flex; flex-direction: column;">
+    
+    @for (msg of messages; track $index) {
+      <div [ngClass]="msg.sender === 'user' ? 'msg-user' : 'msg-bot'">
+        
+        @if (msg.sender === 'bot') {
+          <markdown [data]="msg.text"></markdown>
+        } @else {
+          <p>{{ msg.text }}</p>
+        }
+
+      </div>
+    }
+
+    @if (isLoading) {
+      <div class="msg-bot typing">
+        <p>El coach está escribiendo...</p>
+      </div>
+    }
+    
+  </div>
+
+  <div class="chat-input-area">
+    <input
+      type="text"
+      [(ngModel)]="newMessage"
+      (keyup.enter)="enviarMensaje()"
+      placeholder="Pregúntame sobre rutinas, dietas..." />
+    <button (click)="enviarMensaje()" [disabled]="isLoading">Enviar</button>
+  </div>
+</div>

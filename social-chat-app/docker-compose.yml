@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    image: backendapi:latest
+    build:
+      context: ./BackendAPI
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ./BackendAPI:/app
+    depends_on:
+      - db
+
+  frontend:
+    image: frontendapp:latest
+    build:
+      context: ./FrontendApp
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    volumes:
+      - ./FrontendApp:/app
+
+  db:
+    image: mcr.microsoft.com/mssql/server
+    environment:
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - ACCEPT_EULA=Y
+    ports:
+      - "1433:1433"
+    volumes:
+      - dbdata:/var/opt/mssql
+
+volumes:
+  dbdata:

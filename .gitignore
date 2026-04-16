@@ -1,0 +1,7 @@
+.vs/ 
+[Bb]in/ 
+[Oo]bj/ 
+CopilotSnapshots/ 
+.Ds_Store 
+social-chat-app/BackendAPI/Migrations/ 
+.env

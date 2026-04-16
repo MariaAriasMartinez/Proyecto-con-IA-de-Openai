@@ -1,0 +1,36 @@
+/* El fondo oscuro semi-transparente que cubre todo */
+.overlay-carga {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7); /* Fondo oscuro */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Asegura que esté por encima de todo */
+}
+
+/* La animación del circulito (Spinner) */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #00ff88; /* Tu color de fit aquí */
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+.texto-carga {
+  color: white;
+  margin-top: 15px;
+  font-weight: bold;
+  font-family: sans-serif;
+  letter-spacing: 1px;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}

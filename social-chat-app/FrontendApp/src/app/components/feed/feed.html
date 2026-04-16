@@ -1,0 +1,91 @@
+<div class="feed-container">
+  <header class="feed-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: white; border-bottom: 1px solid #eee;">
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <h1 style="margin: 0; font-size: 1.5rem; color: #2c3e50;">FitTaskHunter</h1>
+      
+      <div style="display: flex; align-items: center; gap: 8px; background: #fdfdfd; padding: 6px 12px; border-radius: 20px; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <div [style.background-color]="aiOnline ? '#2ecc71' : '#e74c3c'" 
+             style="width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 5px rgba(0,0,0,0.2); transition: background-color 0.3s ease;">
+        </div>
+        <span [style.color]="aiOnline ? '#27ae60' : '#c0392b'" style="font-weight: bold; font-size: 0.85em; letter-spacing: 0.5px;">
+          IA {{ aiOnline ? 'ONLINE' : 'OFFLINE' }}
+        </span>
+      </div>
+    </div>
+    
+    <div class="user-actions" style="display: flex; gap: 10px;">
+      <button class="btn-profile" (click)="irAlPerfil()" style="background: #3498db; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer;">👤 Mi Perfil</button>
+      <button class="btn-logout" (click)="logout()" style="background: #95a5a6; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer;">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main class="feed-content" style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    
+    <button [routerLink]="['/chat']" class="btn-coach" style="width: 100%; margin-bottom: 20px; background: #8e44ad; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; justify-content: center; align-items: center; gap: 8px;">
+      🤖 Hablar con Fit AI Coach
+    </button>
+    
+    <div class="create-post" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px;">
+      <textarea [(ngModel)]="newPostContent" 
+                placeholder="¿Qué reto fitness has superado hoy?" 
+                style="width: 100%; min-height: 80px; border: 1px solid #ddd; border-radius: 8px; padding: 10px; resize: none; font-family: inherit;"></textarea>
+
+      @if (imagePreview) {
+        <div style="margin-top: 10px; position: relative; display: inline-block;">
+          <img [src]="imagePreview" alt="Vista previa" style="max-height: 150px; border-radius: 8px; object-fit: cover;">
+          <button (click)="quitarImagen()" style="position: absolute; top: 5px; right: 5px; background: rgba(255,0,0,0.8); color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold;">X</button>
+        </div>
+      }
+      
+      <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+        <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" style="font-size: 0.8em;">
+        <button class="btn-post" (click)="publicarPost()" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer;">Publicar</button>
+      </div>
+    </div>
+
+    <div class="posts-list">
+      @for (post of posts; track post.id) {
+        <div class="post-card" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;">
+          
+          <div class="post-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <img [src]="post.authorProfilePictureUrl ? (post.authorProfilePictureUrl.startsWith('http') ? post.authorProfilePictureUrl : 'https://localhost:56457' + post.authorProfilePictureUrl) : 'https://cdn-icons-png.flaticon.com/512/149/149071.png'" 
+                   alt="Avatar" 
+                   style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid #eee;">
+              
+              <div style="display: flex; flex-direction: column;">
+                <strong style="color: #2c3e50; font-size: 0.95em;">@{{ post.userName }}</strong>
+                <span class="post-date" style="font-size: 0.75em; color: #95a5a6;">{{ post.createdAt | date:'short' }}</span>
+              </div>
+            </div>
+            
+            <button (click)="eliminarPost(post.id)" title="Borrar" style="background: none; border: none; cursor: pointer; font-size: 16px; opacity: 0.5;">🗑️</button>
+          </div>
+          
+          <p class="post-body" style="margin: 0; color: #34495e; line-height: 1.5;">{{ post.content }}</p>
+          
+          @if (post.aiFeedback) {
+            <div style="background-color: #f8f9fa; border-left: 4px solid #6f42c1; padding: 12px; margin-top: 15px; border-radius: 4px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <strong style="color: #6f42c1; font-size: 13px;">🤖 IA Review</strong>
+                <span style="background: #ffc107; color: #000; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold;">
+                  ⭐ +{{ post.points }}
+                </span>
+              </div>
+              <p style="margin: 0; font-size: 13px; color: #666; font-style: italic;">"{{ post.aiFeedback }}"</p>
+            </div>
+          }
+          
+          @if (post.imageUrl) {
+            <div style="margin-top: 15px;">
+              <img [src]="'https://localhost:56457' + post.imageUrl" 
+                   style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 8px;">
+            </div>
+          }
+        </div>
+      } @empty {
+        <p style="text-align: center; color: #95a5a6; margin-top: 40px;">No hay publicaciones todavía. ¡Sé el primero!</p>
+      }
+    </div>
+  </main>
+</div>
