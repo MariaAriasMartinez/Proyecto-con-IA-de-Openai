@@ -1,1 +1,1 @@
-# Proyecto con IA de Hugging Face 
+# Proyecto con IA de Openai
